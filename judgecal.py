@@ -140,7 +140,14 @@ def make_report(seed=SEED,n=N,bias=.65):
     out["risk_coverage"]=[dict(threshold=t,**metrics(rec,t)) for t in (.5,.505,.51,.52,.55,.6,.7,.8,.9)]
     # Sensitivity to simulated position prior, not a measured model property.
     out["bias_sensitivity"]=[dict(bias=b, single=metrics(records(ds["test"],"single",1.,b)),sym=metrics(records(ds["test"],"sym",1.,b))) for b in (0.,.15,.35,.65,1.)]
-    return out
+    return round_report(out)
+
+def round_report(value):
+    """Stabilize published numerical representation across Python versions."""
+    if isinstance(value, float): return round(value, 12)
+    if isinstance(value, dict): return {k:round_report(v) for k,v in value.items()}
+    if isinstance(value, list): return [round_report(v) for v in value]
+    return value
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
