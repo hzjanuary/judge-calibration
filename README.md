@@ -1,6 +1,9 @@
 # Judge Calibration
 A reproducible position-bias and selective-confidence audit for pairwise answer evaluators.
 
+- [Original synthetic dataset on Hugging Face](https://huggingface.co/datasets/hzjanuary/judge-calibration) (360 pairs, MIT).
+- [Measured Qwen3-4B T4 pilot](results/qwen-t4-pilot.md) (20 pairs / 40 forward passes; 8 held-out test pairs, no generalization claim).
+
 ## Research question
 Can evaluating both answer orders, then calibrating confidence on disjoint task families, mitigate order effects and produce useful abstention decisions? The first experiment is a **deliberately biased deterministic heuristic**, not a trained language model or a claim about any deployed judge.
 
