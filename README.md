@@ -1,6 +1,9 @@
 # Judge Calibration
 A reproducible position-bias and selective-confidence audit for pairwise answer evaluators.
 
+- [Original synthetic dataset on Hugging Face](https://huggingface.co/datasets/hzjanuary/judge-calibration) (360 pairs, MIT).
+- [Measured Qwen3-4B T4 pilot](results/qwen-t4-pilot.md) (20 pairs / 40 forward passes; 8 held-out test pairs, no generalization claim).
+
 ## Research question
 Can evaluating both answer orders, then calibrating confidence on disjoint task families, mitigate order effects and produce useful abstention decisions? The first experiment is a **deliberately biased deterministic heuristic**, not a trained language model or a claim about any deployed judge.
 
@@ -32,7 +35,7 @@ All metrics are pair-level on 144 held-out pairs.
 This is a controlled diagnostic. Task families contain simplified exact answers, answer formatting influences predictions, and the simulated prior is artificial. Four held-out families are insufficient for robust population inference. These results are neither a real LLM assessment nor a generalization claim.
 
 ## Optional open-weight model pilot
-Open colab-pilot.ipynb on a GPU, or install the noted dependencies and run model_eval.py. The notebook embeds the same original source, does not write to any network service, and is deliberately capped at 20 pairs (40 measured forward passes). It scores the next-token logits of A and B, normalizing only over those two tokens; this conditional score is not the model's expressed confidence. The notebook records total A/B probability mass, pinned model revision, device, installed versions, dtype, CUDA peak allocated memory, synchronized forward latency, sample-level logits, and test metrics. Train/dev subsets remain disjoint. An actual GPU run has **not** been verified by the local baseline; no model results are asserted.
+Open colab-pilot.ipynb on a GPU, or install the noted dependencies and run model_eval.py. The notebook embeds the same original source, does not write to any network service, and is deliberately capped at 20 pairs (40 measured forward passes). It scores the next-token logits of A and B, normalizing only over those two tokens; this conditional score is not the model's expressed confidence. The notebook records total A/B probability mass, pinned model revision, device, installed versions, dtype, CUDA peak allocated memory, synchronized forward latency, sample-level logits, and test metrics. Train/dev subsets remain disjoint. The local heuristic baseline is not a model evaluation; see the separate [measured T4 pilot](results/qwen-t4-pilot.md) for the independently checked model results and limitations.
 
 Qwen3-4B-Instruct-2507 is Apache-2.0 ([model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)). No model weights are redistributed here.
 
