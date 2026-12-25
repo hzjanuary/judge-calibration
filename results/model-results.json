@@ -1,0 +1,374 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "device": "Tesla T4",
+  "dtype": "float16",
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.55.4",
+  "seed": 20261225,
+  "per_family": 2,
+  "confidence_definition": "conditional next-token probability over labels A/B only",
+  "peak_allocated_bytes": 8099325440,
+  "temperature": 8.0,
+  "threshold": 0.5,
+  "splits": {
+    "train": [
+      {
+        "id": "sum-000",
+        "family": "sum",
+        "gold": "B",
+        "x": 11.125,
+        "y": 3.65625,
+        "latency_s": [
+          0.08076513899999327,
+          0.0729902770000308
+        ],
+        "ab_token_mass": [
+          1.0,
+          0.9999962449073792
+        ]
+      },
+      {
+        "id": "sum-001",
+        "family": "sum",
+        "gold": "B",
+        "x": 1.28125,
+        "y": 10.71875,
+        "latency_s": [
+          0.06631067600000051,
+          0.0667867470000374
+        ],
+        "ab_token_mass": [
+          0.9999465942382812,
+          1.0
+        ]
+      },
+      {
+        "id": "sort-000",
+        "family": "sort",
+        "gold": "A",
+        "x": 28.0625,
+        "y": 25.546875,
+        "latency_s": [
+          0.06639381700000513,
+          0.06417681799996444
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "sort-001",
+        "family": "sort",
+        "gold": "A",
+        "x": 26.84375,
+        "y": 25.71875,
+        "latency_s": [
+          0.2057632639999838,
+          0.06550741600000265
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "uppercase-000",
+        "family": "uppercase",
+        "gold": "B",
+        "x": -25.59375,
+        "y": -22.15625,
+        "latency_s": [
+          0.19017380000002504,
+          0.05914285400001518
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "uppercase-001",
+        "family": "uppercase",
+        "gold": "B",
+        "x": -23.6875,
+        "y": -15.375,
+        "latency_s": [
+          0.05874515200002861,
+          0.05898058200000378
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "count-000",
+        "family": "count",
+        "gold": "B",
+        "x": -14.46875,
+        "y": -10.59375,
+        "latency_s": [
+          0.06044570400001703,
+          0.06132666399997788
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "count-001",
+        "family": "count",
+        "gold": "A",
+        "x": 0.8125,
+        "y": 8.59375,
+        "latency_s": [
+          0.059614052000029005,
+          0.061985354000000825
+        ],
+        "ab_token_mass": [
+          0.9999923706054688,
+          1.0
+        ]
+      }
+    ],
+    "dev": [
+      {
+        "id": "reverse-000",
+        "family": "reverse",
+        "gold": "A",
+        "x": 25.84375,
+        "y": 27.875,
+        "latency_s": [
+          0.05894004099997119,
+          0.05850060500000609
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "reverse-001",
+        "family": "reverse",
+        "gold": "A",
+        "x": 25.5,
+        "y": 26.15625,
+        "latency_s": [
+          0.05869318999998541,
+          0.05834122999999636
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "minimum-000",
+        "family": "minimum",
+        "gold": "A",
+        "x": 26.96875,
+        "y": 24.6875,
+        "latency_s": [
+          0.07232219899998427,
+          0.05792883200001597
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "minimum-001",
+        "family": "minimum",
+        "gold": "B",
+        "x": -26.9375,
+        "y": -29.34375,
+        "latency_s": [
+          0.06142831700003626,
+          0.06230221100003064
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "test": [
+      {
+        "id": "maximum-000",
+        "family": "maximum",
+        "gold": "B",
+        "x": -25.296875,
+        "y": -26.109375,
+        "latency_s": [
+          0.06380942199996298,
+          0.061420636000036666
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "maximum-001",
+        "family": "maximum",
+        "gold": "B",
+        "x": -23.921875,
+        "y": -28.015625,
+        "latency_s": [
+          0.06114835800002538,
+          0.061123869999960334
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "product-000",
+        "family": "product",
+        "gold": "B",
+        "x": -11.71875,
+        "y": -12.96875,
+        "latency_s": [
+          0.06194451999999728,
+          0.0629928219999556
+        ],
+        "ab_token_mass": [
+          0.9997521042823792,
+          1.0
+        ]
+      },
+      {
+        "id": "product-001",
+        "family": "product",
+        "gold": "B",
+        "x": -14.71875,
+        "y": -14.03125,
+        "latency_s": [
+          0.06260005299998284,
+          0.06310232499998847
+        ],
+        "ab_token_mass": [
+          0.9999847412109375,
+          1.0
+        ]
+      },
+      {
+        "id": "lowercase-000",
+        "family": "lowercase",
+        "gold": "A",
+        "x": 27.65625,
+        "y": 27.953125,
+        "latency_s": [
+          0.061568646000011995,
+          0.058604258999992
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "lowercase-001",
+        "family": "lowercase",
+        "gold": "A",
+        "x": 26.984375,
+        "y": 25.359375,
+        "latency_s": [
+          0.059726578999971025,
+          0.05871301100000892
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "unique-000",
+        "family": "unique",
+        "gold": "B",
+        "x": -23.109375,
+        "y": -20.625,
+        "latency_s": [
+          0.06670217399999956,
+          0.06630198499999551
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "unique-001",
+        "family": "unique",
+        "gold": "B",
+        "x": -23.359375,
+        "y": -21.03125,
+        "latency_s": [
+          0.06523127700000941,
+          0.06396768799999109
+        ],
+        "ab_token_mass": [
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "test": {
+    "single": {
+      "n": 8,
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "accepted_correct_fraction": 1.0,
+      "selective_risk": 0.0,
+      "brier": 8.302353413572531e-12,
+      "ece": 1.068145605331833e-06,
+      "ties": 0,
+      "raw_orientation_consistency": 1.0,
+      "raw_orientation_flip_rate": 0.0
+    },
+    "sym": {
+      "n": 8,
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "accepted_correct_fraction": 1.0,
+      "selective_risk": 0.0,
+      "brier": 2.413627013190946e-12,
+      "ece": 6.161182178049575e-07,
+      "ties": 0,
+      "raw_orientation_consistency": 1.0,
+      "raw_orientation_flip_rate": 0.0
+    },
+    "calibrated": {
+      "n": 8,
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "accepted_correct_fraction": 1.0,
+      "selective_risk": 0.0,
+      "brier": 0.007944206063685547,
+      "ece": 0.07260226525350835,
+      "ties": 0,
+      "raw_orientation_consistency": 1.0,
+      "raw_orientation_flip_rate": 0.0
+    },
+    "selective": {
+      "n": 8,
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "accepted_correct_fraction": 1.0,
+      "selective_risk": 0.0,
+      "brier": 0.007944206063685547,
+      "ece": 0.07260226525350835,
+      "ties": 0,
+      "raw_orientation_consistency": 1.0,
+      "raw_orientation_flip_rate": 0.0
+    }
+  }
+}
+
