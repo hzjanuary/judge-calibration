@@ -14,3 +14,48 @@ The model judged all eight test pairs correctly in both orientations. There was 
 Median synchronized forward-pass latency 61.96 ms, peak allocated CUDA memory 7.54 GiB; excludes tokenization, download, and generation/decoding. All-label A/B token probability mass minimum 0.999752 and mean 0.999992 across 40 passes. These are measured pilot characteristics, not end-to-end serving benchmarks.
 
 See [raw pair results and metadata](model-results.json) and the [original synthetic dataset](https://huggingface.co/datasets/hzjanuary/judge-calibration). Next: freeze a more difficult, independent evaluation with ambiguous/conflicting answers and legitimately licensed preference judgments, retain a separate calibration split, and compare uncertainty quality with bootstrap intervals before drawing conclusions.
+
+## Post-hoc calibration influence diagnostic (2026-12-29)
+
+Replay only the eight training and four development pairs from the unchanged
+[archived logits at the pilot commit](https://github.com/hzjanuary/judge-calibration/blob/9527d56dac0be7293af743631bbe7c519a92e768/results/model-results.json),
+without model inference:
+
+```sh
+python pilot_diagnostic.py
+```
+
+The script reconstructs the mean of the two canonical-A logit differences
+and uses the same clipped negative log-likelihood (NLL) and temperature grid
+(0.25, 0.5, 1, 2, 4, 8, 16) as the original model pilot. The all-training fit
+reproduces temperature 8 and mean NLL **1.675343 at T=1 → 0.403806 at T=8**.
+Both incorrect training pairs belong to the sum family. The post-hoc
+leave-one-training-family-out calculation refits on the other six training
+pairs, not on dev or test:
+
+| Train family | Correct / pairs | NLL T=1 | NLL T=8 | Temperature omitting family |
+|---|---:|---:|---:|---:|
+| count | 2/2 | 0.004515 | 0.315709 | 8 |
+| sort | 2/2 | ~3.07e-12 | 0.035607 | 8 |
+| sum | 0/2 | 6.696859 | 1.197512 | 0.25 |
+| uppercase | 2/2 | ~1.67e-9 | 0.066395 | 8 |
+
+Omitting the sum family is the only split that changes the chosen
+temperature, to the bottom of the grid. This exposes sensitivity to just two
+observations; it is **not** a recommendation to omit difficult examples or to
+replace the original fit.
+
+All four dev predictions are correct and the minimum conditional A/B
+confidence at T=8 is 0.961893. Every candidate threshold
+(0.50, 0.51, 0.52, 0.55, 0.60, 0.65, 0.70, 0.80, 0.90) produces the same
+observed coverage (1.0) and selective risk (0.0): exactly **one distinct
+operating point**. The reported 0.5 threshold is the selector's final
+smallest-threshold tie-break, not discriminating evidence for a useful
+abstention policy. Future calibration should pre-freeze independent,
+more challenging train/dev families, without using test labels to choose
+parameters.
+
+This descriptive diagnostic preserves the original splits, fitted
+temperature, threshold and all archived results, and does not inspect
+test records or change the held-out conclusions above. It measures neither
+generalization nor deployed correctness probability.
