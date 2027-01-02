@@ -37,6 +37,21 @@ This is a controlled diagnostic. Task families contain simplified exact answers,
 ## Optional open-weight model pilot
 Open colab-pilot.ipynb on a GPU, or install the noted dependencies and run model_eval.py. The notebook embeds the same original source, does not write to any network service, and is deliberately capped at 20 pairs (40 measured forward passes). It scores the next-token logits of A and B, normalizing only over those two tokens; this conditional score is not the model's expressed confidence. The notebook records total A/B probability mass, pinned model revision, device, installed versions, dtype, CUDA peak allocated memory, synchronized forward latency, sample-level logits, and test metrics. Train/dev subsets remain disjoint. The local heuristic baseline is not a model evaluation; see the separate [measured T4 pilot](results/qwen-t4-pilot.md) for the independently checked model results and limitations.
 
+### Verify the archived pilot (offline)
+
+```sh
+python verify_pilot.py
+```
+
+This read-only check reproduces the original fixed 20-pair cohort (including
+ordered IDs, families and gold labels), validates both measurements for each
+orientation, replays the train-only temperature and dev-only threshold, and
+recomputes all archived test summaries. It reports descriptive latency and A/B
+mass aggregates from the supplied artifact. It checks internal consistency,
+not the authenticity of a GPU run, the independent correctness of recorded
+logits, or any new model performance. No inference or new test-set tuning
+occurs. CI verifies the frozen archive as well as the synthetic baseline.
+
 Qwen3-4B-Instruct-2507 is Apache-2.0 ([model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)). No model weights are redistributed here.
 
 ## External benchmark limitations
